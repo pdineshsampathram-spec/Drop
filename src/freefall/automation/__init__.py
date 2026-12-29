@@ -1,0 +1,115 @@
+"""Typed, safety-gated automation foundation for DROP (built on Freefall).
+
+Provides a unified tool schema, request/result contract, cooperative
+cancellation token, post-action verifier protocol, and registry/dispatcher
+that delegates authorization to existing Freefall boundaries without
+introducing a competing bypass or executing live macOS input in M1.
+"""
+
+from .contracts import (
+    ActionError,
+    ActionRequest,
+    ActionResult,
+    ActionStatus,
+    AuthorizationAdapter,
+    AuthorizationContext,
+    CancellationError,
+    CancellationToken,
+    ExecutionMode,
+    ModePolicyAuthorizer,
+    ParamKind,
+    ParamSpec,
+    SafetyLevel,
+    ToolSpec,
+    VerificationResult,
+    Verifier,
+    validate_arguments,
+)
+from .display_geometry import (
+    NativeDisplayInfo,
+    NativeMacDisplayGeometryProvider,
+    appkit_rect_to_ax,
+)
+from .live_gate import (
+    PERMITTED_LIVE_OPERATIONS,
+    LiveAuthorizationToken,
+    LiveInteractionGate,
+)
+from .registry import ToolHandler, ToolPreviewFn, ToolRegistry
+from .targeting import (
+    AppTarget,
+    DisplayGeometry,
+    DisplayGeometryProvider,
+    GeometryOp,
+    GeometryPlan,
+    StaticDisplayGeometryProvider,
+    TargetResolution,
+    WindowActionPlan,
+    WindowTarget,
+    build_window_action_plan,
+    plan_window_geometry,
+    resolve_app_and_window_target,
+)
+from .window_identity import (
+    AXWindowCandidate,
+    CGWindowListProvider,
+    CGWindowRecord,
+    IdentityConfidence,
+    IdentitySource,
+    NativeCGWindowListProvider,
+    WindowIdentity,
+    correlate_ax_windows_with_cg,
+    parse_cg_window_records,
+    validate_mutation_identity,
+)
+
+__all__ = [
+    "ActionError",
+    "ActionRequest",
+    "ActionResult",
+    "ActionStatus",
+    "AXWindowCandidate",
+    "AppTarget",
+    "AuthorizationAdapter",
+    "AuthorizationContext",
+    "CGWindowListProvider",
+    "CGWindowRecord",
+    "CancellationError",
+    "CancellationToken",
+    "DisplayGeometry",
+    "DisplayGeometryProvider",
+    "ExecutionMode",
+    "GeometryOp",
+    "GeometryPlan",
+    "IdentityConfidence",
+    "IdentitySource",
+    "LiveAuthorizationToken",
+    "LiveInteractionGate",
+    "ModePolicyAuthorizer",
+    "NativeCGWindowListProvider",
+    "NativeDisplayInfo",
+    "NativeMacDisplayGeometryProvider",
+    "PERMITTED_LIVE_OPERATIONS",
+    "ParamKind",
+    "ParamSpec",
+    "SafetyLevel",
+    "StaticDisplayGeometryProvider",
+    "TargetResolution",
+    "ToolHandler",
+    "ToolPreviewFn",
+    "ToolRegistry",
+    "ToolSpec",
+    "VerificationResult",
+    "Verifier",
+    "WindowActionPlan",
+    "WindowIdentity",
+    "WindowTarget",
+    "appkit_rect_to_ax",
+    "build_window_action_plan",
+    "correlate_ax_windows_with_cg",
+    "parse_cg_window_records",
+    "plan_window_geometry",
+    "resolve_app_and_window_target",
+    "validate_mutation_identity",
+    "validate_arguments",
+]
