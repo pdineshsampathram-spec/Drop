@@ -3246,10 +3246,18 @@ class Session:
                         )
                         task_info = self.describe(self.tasks.get(target_task.id))
                         speak_lang = await self._say_reply(reply, reply_lang=reply_lang)
+            elif decision.category == "conversation" and decision.routing_reason == "stop_speaking_request":
+                if self.speech is not None:
+                    await self.speech.cancel_turn(turn_id, reason="user_stop_speaking")
+                reply = ""
+                speak_lang = reply_lang
             elif decision.category == "compound_conversation_action":
                 if decision.conversation_text:
                     if re.search(
-                        r"done|completed|so far|progress|status|ippativaraku|ippatidaka|ఇప్పటి",
+                        r"\b(?:what(?:'s|\s+is)\s+(?:the\s+|your\s+)?(?:current\s+)?(?:progress|status)|"
+                        r"task\s+(?:progress|status)|what\s+have\s+you\s+(?:done|completed|finished)|"
+                        r"done\s+so\s+far|completed\s+so\s+far|progress\s+enti|status\s+enti|"
+                        r"ippativaraku|ippatidaka)\b|ఇప్పటివరకు|ఇప్పటిదాకా",
                         decision.conversation_text,
                         re.I,
                     ):

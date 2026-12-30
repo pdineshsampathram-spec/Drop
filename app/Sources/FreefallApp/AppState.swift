@@ -1107,6 +1107,7 @@ final class AppState: ObservableObject {
             return  // the draft stays, so the request can be sent again once it is fixed
         }
         if let session, status == .connected, disclosureAccepted {
+            session.stopSpeaking()  // typing a new request interrupts ongoing speech immediately
             session.sendText(t, replay: replay)  // also resumes input after a stop
         } else {
             // Sent once the session is up (the brain may take a few seconds to start).
