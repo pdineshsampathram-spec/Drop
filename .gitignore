@@ -1,17 +1,58 @@
+# Python environments, bytecode & caches
 .venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Swift / macOS build outputs & app bundles
+app/build/
+app/.build/
+DerivedData/
+clients/windows/packaging/out/
+clients/target/
+
+# Secrets & local environment files (never commit real keys)
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.crt
+*.keychain
+*.keychain-db
+
+# Local runtime state, databases, logs & scratch artifacts
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.db
+*.db-wal
+*.db-shm
 *.log
+*.bak
+*.orig
 runs/
 .scratch/
 .tools/
-clients/windows/packaging/out/
+
+# Local media recordings & generated exports (preserve tracked test fixtures)
+*.mov
+*.mp4
+*.m4a
+*.mp3
+*.wav
+audio_samples/
+!tests/fixtures/**/*.wav
+
+# OS metadata
 .DS_Store
-*.egg-info/
-build/
-dist/
-.pytest_cache/
-*.sqlite

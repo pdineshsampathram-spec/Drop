@@ -1,7 +1,7 @@
 # DROP — Local Code-Signing Identity Guide (Secure Design)
 
-> **Status:** Design & offline-verified companion script ([local-identity-secure.sh](file:///Users/dinesh/Desktop/Antigravity/freefall-upstream/app/scripts/local-identity-secure.sh)).
-> **No certificate or keychain has been created.** The legacy [local-identity.sh](file:///Users/dinesh/Desktop/Antigravity/freefall-upstream/app/scripts/local-identity.sh) script, `bundle.sh`, and `Makefile` remain preserved unchanged until you review and approve switching over.
+> **Status:** Design & offline-verified companion script ([local-identity-secure.sh](../app/scripts/local-identity-secure.sh)).
+> **No certificate or keychain has been created.** The legacy [local-identity.sh](../app/scripts/local-identity.sh) script, `bundle.sh`, and `Makefile` remain preserved unchanged until you review and approve switching over.
 
 ---
 
