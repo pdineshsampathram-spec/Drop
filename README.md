@@ -7,11 +7,12 @@ A multilingual AI desktop assistant designed to make existing macOS software eas
 > **Upstream foundation:** DROP extends the open-source [Freefall](https://github.com/walidboulanouar/freefall) desktop/computer-use engine (MIT License). DROP adds multilingual Telugu/Tenglish/English routing, Sarvam speech-to-text and text-to-speech adapters, Gemini reasoning integration, structured local memory (SQLite Schema V3), supervised web research and document workflows, and explicit approval boundaries. It does not claim to have independently built the underlying Freefall engine.
 
 <p align="center">
-  <a href="https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30"><img src="docs/assets/drop-v5-hero.png" alt="DROP desktop assistant ready state showing English, Telugu, and Tenglish support over macOS" width="840"></a>
+  <a href="https://youtu.be/T5J5laIx8Es"><img src="docs/assets/drop-v5-hero.png" alt="DROP desktop assistant ready state showing English, Telugu, and Tenglish support over macOS" width="840"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30"><img src="https://img.shields.io/badge/Demo-Watch%2090s%20V5%20Video-orange?style=for-the-badge" alt="Watch 90s V5 Demo Video"></a>
+  <a href="https://youtu.be/T5J5laIx8Es"><img src="https://img.shields.io/badge/YouTube-Watch%2090s%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch 90s Demo on YouTube"></a>
+  <a href="https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30"><img src="https://img.shields.io/badge/Release-Download%20V5%20MP4-orange?style=for-the-badge" alt="Download V5 MP4 from GitHub Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Platform-macOS%20Apple%20Silicon-black?style=for-the-badge&logo=apple" alt="macOS Apple Silicon">
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+">
@@ -24,7 +25,8 @@ A multilingual AI desktop assistant designed to make existing macOS software eas
 
 Watch the verified **90-second authentic product demonstration (V5)** — filmed from the real running macOS app, real browser captures, real saved files, and real captured 48 kHz Sarvam Tenglish & Telugu speech audio (zero slides, zero mock UI):
 
-- **Release page (stream/download):** [DROP Hackathon Demonstration (`demo-2026-12-30`)](https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30)
+- **Watch on YouTube:** [https://youtu.be/T5J5laIx8Es](https://youtu.be/T5J5laIx8Es)
+- **GitHub Release backup (stream/download):** [DROP Hackathon Demonstration (`demo-2026-12-30`)](https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30)
 - **Direct MP4 download:** [`DROP_Hackathon_Authentic_Product_Demo_V5.mp4`](https://github.com/pdineshsampathram-spec/Drop/releases/download/demo-2026-12-30/DROP_Hackathon_Authentic_Product_Demo_V5.mp4) (`12.77 MiB`, `1920×1080`, `30 fps`, `H.264/AAC`, `90.00 s`)
 - **Subtitles:** [`DROP_Hackathon_Authentic_Product_Demo_V5.srt`](https://github.com/pdineshsampathram-spec/Drop/releases/download/demo-2026-12-30/DROP_Hackathon_Authentic_Product_Demo_V5.srt)
 - **Details & timestamps:** See [docs/DEMO.md](docs/DEMO.md). *(This is a hackathon prototype demonstration, not a finished consumer release.)*

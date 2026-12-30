@@ -11,7 +11,7 @@ All notable DROP additions built on top of upstream [Freefall](https://github.co
 - **Supervised Automation Workflows:** Opt-in web research (`DuckDuckGoHtmlSearchBackend` + `HttpxWebFetchBackend` + URL SSRF validation), document summarization, native macOS window discovery (`AXMainWindow`/`AXFocusedWindow` + `CGWindowList`), opt-in draft-only `Mail.app` adapter, and offline-tested autonomous/job-application workflow framework (`src/freefall/automation/`).
 - **Safety & Privacy Controls:** Single-use write approval gates with SHA-256 read-back verification, risk policy validators, `FREEFALL_PERSIST_TRANSCRIPTS=false` and `FREEFALL_LOG_SESSIONS=false` defaults.
 - **macOS App Updates:** Push-to-talk lifecycle stability, working-indicator resets, browser-context protocol models, and `BrainLaunch` root resolution tests (`app/`).
-- **Documentation & Demo Release:** DROP-first `README.md`, `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/SECURITY_AND_PRIVACY.md`, `docs/DEMO.md`, updated `.gitignore` and `.env.example`, authentic V5 screenshots (`docs/assets/`), and GitHub Release `demo-2026-12-30` with the verified 90-second V5 demo video.
+- **Documentation & Demo Release:** DROP-first `README.md`, `docs/ARCHITECTURE.md`, `docs/SETUP.md`, `docs/SECURITY_AND_PRIVACY.md`, `docs/DEMO.md`, updated `.gitignore` and `.env.example`, authentic V5 screenshots (`docs/assets/`), YouTube demo link (`https://youtu.be/T5J5laIx8Es`), and GitHub Release `demo-2026-12-30` with the verified 90-second V5 demo video.
 - **Preservation:** Upstream Freefall MIT `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `BENCHMARKS.md`, and original README (`docs/UPSTREAM_FREEFALL_README.md`) preserved intact.
 
 ### Known Limitations

@@ -1,5 +1,6 @@
 # DROP Hackathon Demonstration (V5)
 
+- **YouTube:** [https://youtu.be/T5J5laIx8Es](https://youtu.be/T5J5laIx8Es)
 - **GitHub Release:** [DROP Hackathon Demonstration (`demo-2026-12-30`)](https://github.com/pdineshsampathram-spec/Drop/releases/tag/demo-2026-12-30)
 - **Video Asset:** [`DROP_Hackathon_Authentic_Product_Demo_V5.mp4`](https://github.com/pdineshsampathram-spec/Drop/releases/download/demo-2026-12-30/DROP_Hackathon_Authentic_Product_Demo_V5.mp4) (`13,389,623 B` / `12.77 MiB`, `90.000 s`, `1920×1080`, `30 fps` CFR, `H.264 High@L4.1`, `AAC 48 kHz stereo`, `-14.0 LUFS`, `-1.4 dBTP`)
 - **Subtitles:** [`DROP_Hackathon_Authentic_Product_Demo_V5.srt`](https://github.com/pdineshsampathram-spec/Drop/releases/download/demo-2026-12-30/DROP_Hackathon_Authentic_Product_Demo_V5.srt)
