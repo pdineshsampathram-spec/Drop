@@ -280,7 +280,8 @@ def test_session_forwards_target_language_to_gemini_prompt_and_tts_without_wire_
             assert "Telugu script" in p.calls[-1][0].content
             assert spoken[-1][1] == "te-IN"
             # No unexpected key leaked into WebSocket `say` event payload.
-            assert set(ws.events[-1]["data"].keys()) == {"text"}
+            say_events = [e for e in ws.events if (e.get("type") or e.get("event")) == "say"]
+            assert say_events and set(say_events[-1]["data"].keys()) == {"text"}
 
             # 2) Telugu/mixed input explicitly requesting English -> Gemini gets English instruction + TTS gets en-IN!
             r2 = await s.handle_turn("నీ గురించి English లో చెప్పు.")

@@ -181,6 +181,16 @@ struct PopoverView: View {
                 .foregroundStyle(P.ink)
                 .focused($askFocused)
                 .onSubmit { state.ask(state.draft) }
+            if !state.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                Button { state.ask(state.draft) } label: {
+                    Image(systemName: "arrow.up.circle.fill")
+                        .font(.system(size: 18))
+                        .foregroundStyle(P.canopy)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Send message")
+                .help("Send (Return)")
+            }
         }
         .padding(.leading, 6)
         .padding(.trailing, 8)

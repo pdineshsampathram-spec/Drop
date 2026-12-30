@@ -298,10 +298,15 @@ _PAUSE_RE = re.compile(
     re.I,
 )
 _CANCEL_RE = re.compile(
-    r"(?:\b(?:cancel|abort|stop|terminate|kill)\s+(?:the\s+|this\s+|current\s+|previous\s+)?(?:task(?:\s*#?\d+)?|it|that|work|everything)\b|"
+    r"(?:\b(?:cancel|abort|stop|terminate|kill)\s+(?:(?:the|this|my)\s+)?(?:(?:current|active|previous|running)\s+)?(?:task(?:\s*#?\d+)?|it|that|work|everything)\b|"
     r"^\s*(?:stop|cancel|abort|aapu|aapey|ఆపు|ఆపేయ్|ఆపేయి|రద్దు)\s*[.!?]*$|"
     r"\btask\s*(?:#?\d+\s+)?(?:ni\s+)?(?:cancel|stop)\s+(?:cheyi|cheyyi|chey|cheyandi)\b|"
     r"టాస్క్\s*(?:ని\s*)?(?:ఆపు|రద్దు\s*చేయి|క్యాన్సిల్\s*చేయి)|రద్దు\s*(?:చేయి|చేయండి|చెయ్))",
+    re.I,
+)
+_STOP_SPEAKING_RE = re.compile(
+    r"(?:^\s*(?:(?:wait|hey|drop|please)[, ]+)*(?:stop\s+(?:speaking|talking|reading)|be\s+quiet|quiet\s+please|silence\s+please|hush)\s*[.!?]*$|"
+    r"^\s*(?:(?:konchem|please)[, ]+)*(?:matladaku|matladakandi|aagu\s+aapu|చెప్పడం\s*ఆపు|మాట్లాడకు|మాట్లాడకండి)\s*[.!?]*$)",
     re.I,
 )
 _RESUME_RE = re.compile(
@@ -435,6 +440,8 @@ _VISUAL_SCREEN_QUERY_RE = re.compile(
     r"what\s+do\s+you\s+see(?:\s+(?:on\s+(?:the|my|this)\s+screen|here|right\s+now))?(?=\s*[?!.,;:]|\s*$)|"
     r"what(?:'s|\s+is)\s+(?:currently\s+)?(?:happening|going\s+on)\s+(?:here|on\s+(?:the|my|this)\s+screen)|"
     r"read\s+(?:the\s+)?title\s+of\s+(?:this|the)\s+window|"
+    r"(?:read|check|tell\s+me|what(?:'s|\s+is))\s+(?:the\s+|this\s+)?(?:page\s+)?(?:heading|title|label|caption|text)(?:\s+on\s+(?:this|the)\s+(?:page|screen|window))?|"
+    r"\b(?:ee|this)\s+(?:page|screen|window|పేజీ)\s+(?:lo|మీద|లో)\s+(?:heading|title|label|హెడ్డింగ్)\s+(?:em|emi|emundi|enti|ఏం|ఏమి|ఏంటి|ఉంది)|"
     r"where\s+is\s+(?:the\s+)?[\w ]{1,40}\s+button|"
     r"explain\s+(?:this|the|my)\s+(?:screen|error(?:\s+message)?)|"
     r"explain\s+what(?:'s|\s+is)\s+(?:currently\s+)?(?:on|visible\s+on)\s+(?:the|my|this)\s+screen|"
@@ -482,12 +489,35 @@ _VISUAL_FOLLOWUP_IMPERATIVE_RE = re.compile(
 )
 
 
+# Strip explicitly negated action clauses (e.g. "without clicking, typing, scrolling,
+# or logging in", "Do not click anything", "click cheyyakunda") ONLY when checking
+# whether a read-only visual query contains a positive follow-up imperative.
+# Never used to relax _BYPASS_SAFETY_RE or risky().
+_NEGATED_ACTION_CLAUSE_RE = re.compile(
+    r"(?:\bwithout\s+(?:clicking|typing|scrolling|logging\s*in|login|submitting|changing|modifying|pressing|selecting|opening|sending|deleting|touching)"
+    r"(?:\s*,?\s*(?:or\s+|and\s+)?(?:clicking|typing|scrolling|logging\s*in|login|submitting|changing|modifying|pressing|selecting|opening|sending|deleting|touching))*\b|"
+    r"\b(?:do\s+not|don'?t)\s+(?:click|type|scroll|log\s*in|login|submit|change|modify|press|select|open|send|delete|touch|fill|navigate|act)"
+    r"(?:\s*,?\s*(?:or\s+|and\s+)?(?:click|type|scroll|log\s*in|login|submit|change|modify|press|select|open|send|delete|touch|fill|navigate|act|anything))*\b|"
+    r"\b(?:click|type|scroll|login|submit|open|send|delete)\s+(?:cheyyakunda|cheyakunda|cheyyaku|cheyaku|cheyakandi|cheyyoddu|cheyoddu)\b|"
+    r"(?:ఏమీ\s*)?(?:క్లిక్|టైప్|స్క్రోల్|లాగిన్|click|type|scroll|login)\s*(?:చేయకుండా|చేయకు|చేయకండి|చేయవద్దు))",
+    re.I,
+)
+
+
+def _strip_negated_action_clauses(text: str) -> str:
+    return _NEGATED_ACTION_CLAUSE_RE.sub(" ", text or "")
+
+
 def is_visual_screen_question(text: str) -> bool:
     """True for read-only visual questions that require inspecting a real screenshot."""
     raw = text or ""
     if not _VISUAL_SCREEN_QUERY_RE.search(raw):
         return False
-    return not _VISUAL_FOLLOWUP_IMPERATIVE_RE.search(raw)
+    # Inspect follow-up imperatives with negated clauses removed so "read heading
+    # without clicking, typing, scrolling, or logging in" stays read-only, while
+    # "List all visible controls and click Save" still stays actionable.
+    cleaned = _strip_negated_action_clauses(raw)
+    return not _VISUAL_FOLLOWUP_IMPERATIVE_RE.search(cleaned)
 
 
 # Positive desktop / browser action cues (EN, TE script, romanized TE-EN)
@@ -810,6 +840,34 @@ class IntentRouter:
                 conversation_text=stripped,
                 routing_reason="plan_only_request",
                 source="deterministic",
+                target_language=target_lang,
+            )
+
+        # 2c. Explicit stop-speaking request (interrupts speech without cancelling active tasks).
+        if _STOP_SPEAKING_RE.search(stripped):
+            return IntentDecision(
+                category="conversation",
+                original_text=raw,
+                language=lang,
+                conversation_text=stripped,
+                routing_reason="stop_speaking_request",
+                source="deterministic",
+                target_language=target_lang,
+            )
+
+        # 2d. Read-only visual screen observation with negated actions (must precede compound split
+        # so "Check the heading on this page. Do not click anything." never splits into action).
+        if is_visual_screen_question(stripped) and not _VISUAL_FOLLOWUP_IMPERATIVE_RE.search(
+            _strip_negated_action_clauses(stripped)
+        ):
+            return IntentDecision(
+                category="conversation",
+                original_text=raw,
+                language=lang,
+                conversation_text=stripped,
+                routing_reason="visual_screen_observation_query",
+                source="deterministic",
+                visual_query=True,
                 target_language=target_lang,
             )
 
